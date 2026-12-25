@@ -3,308 +3,351 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090F1D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
 <title>AVORA — Life, beautifully organized</title>
 <style>
-:root {
-  --bg:#090F1D;
-  --panel:#111B2B;
-  --panel2:#172337;
-  --gold:#D1B477;
-  --gold2:#E7D2A5;
-  --text:#F5F1E9;
-  --muted:#9BA7B8;
-  --line:rgba(209,180,119,.19);
+:root{
+ --bg:#080b12;--gold:#d9b477;--gold2:#f2d5a0;
+ --white:#f6f1e9;--muted:#b9b2aa;
+ --glass:rgba(22,22,25,.66);--border:rgba(224,190,139,.32);
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ padding-bottom:105px;
 }
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-.app{max-width:1250px;margin:auto;padding:22px 24px 110px}
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px 0 24px;border-bottom:1px solid var(--line);
-}
-.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:7px;color:var(--gold2)}
-.tagline{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:5px}
-.profile{
-  width:42px;height:42px;border-radius:50%;
-  border:1px solid var(--gold);color:var(--gold);
-  display:grid;place-items:center;background:var(--panel);
-}
+#app{max-width:760px;margin:auto;min-height:100vh;position:relative}
 .hero{
-  margin-top:25px;min-height:290px;border-radius:20px;
-  padding:30px;display:flex;flex-direction:column;justify-content:flex-end;
-  background:
-  linear-gradient(0deg,rgba(5,10,19,.93),rgba(5,10,19,.1)),
-  url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400") center/cover;
-  border:1px solid var(--line);
+ min-height:760px;padding:35px 25px 30px;position:relative;
+ background:
+ linear-gradient(180deg,rgba(4,8,16,.22),rgba(4,8,16,.1) 40%,#080b12 96%),
+ url("https://images.unsplash.com/photo-1515894347714-4b6b5b6b6b6b?auto=format&fit=crop&w=1400&q=85");
+ background-size:cover;background-position:center;
 }
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold2);text-transform:uppercase}
-.hero h1{font-family:Georgia,serif;font-size:clamp(30px,6vw,48px);font-weight:400;margin:12px 0 8px}
-.hero p{color:#E0DFDB;margin:0;font-size:14px}
-.section-title{
-  display:flex;align-items:center;justify-content:space-between;
-  margin:32px 0 15px;
+.hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(5,8,15,.2),transparent 40%,#080b12 100%);
 }
-.section-title h2{font-family:Georgia,serif;font-size:23px;font-weight:400;margin:0}
-.muted{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:16px;padding:19px;min-width:0;
+.hero>*{position:relative}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{
+ font-family:Georgia,serif;font-size:clamp(48px,12vw,76px);
+ letter-spacing:2px;color:var(--gold2);font-weight:400;
 }
-.card h3{font-family:Georgia,serif;font-weight:400;font-size:19px;margin:9px 0}
-.card p{font-size:13px;color:var(--muted);line-height:1.6}
-.icon{font-size:23px}
-.stat{font-size:27px;color:var(--gold2);font-family:Georgia,serif}
-.action{
-  background:var(--gold);color:#111827;border:0;border-radius:9px;
-  padding:11px 15px;font-weight:600;font-size:12px;
+.topicons{display:flex;gap:12px}
+.circle{
+ width:49px;height:49px;border:1px solid var(--border);
+ border-radius:50%;background:rgba(10,12,17,.55);
+ color:white;font-size:22px;display:grid;place-items:center;
+ backdrop-filter:blur(16px);
 }
-.action.secondary{background:transparent;color:var(--gold2);border:1px solid var(--line)}
-.page{display:none}
-.page.active{display:block}
-.page-heading{margin:30px 0 20px}
-.page-heading h1{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:8px 0}
-.input-area{
-  width:100%;background:#0D1726;border:1px solid var(--line);
-  border-radius:10px;padding:13px;color:var(--text);outline:none;
-  margin:7px 0 12px;
+.greeting{font-size:clamp(38px,9vw,54px);line-height:1.08;margin:30px 0 20px;font-weight:400}
+.tagline{border-left:4px solid var(--gold);padding-left:17px;color:#f0d7b1;font-size:19px;line-height:1.5}
+.location{margin-top:130px}
+.pill{
+ display:inline-block;padding:12px 19px;border:1px solid var(--gold);
+ border-radius:40px;color:var(--gold2);background:rgba(10,10,12,.55);
+ backdrop-filter:blur(14px);font-size:13px;letter-spacing:1px;
 }
-textarea.input-area{min-height:85px;resize:vertical}
-.form{margin-bottom:20px}
-.item{
-  padding:15px 0;border-bottom:1px solid var(--line);
-  display:flex;gap:12px;align-items:center;
+.caption{font:27px/1.2 Georgia,serif;max-width:360px;margin:17px 0}
+.goldbutton{
+ border:1px solid var(--gold);border-radius:40px;padding:12px 22px;
+ color:var(--gold2);background:rgba(15,13,12,.62);
+ backdrop-filter:blur(15px);
 }
-.item:last-child{border:0}
-.item-main{flex:1;min-width:0}
-.item-main strong{font-size:14px;font-weight:500}
-.item-main p{font-size:12px;color:var(--muted);margin:5px 0 0}
-.small-button{
-  background:transparent;border:1px solid var(--line);
-  color:var(--gold2);border-radius:8px;padding:7px 10px;font-size:12px;
+.section{padding:0 20px;margin:20px 0}
+.glass{
+ background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+ border:1px solid var(--border);border-radius:27px;
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 12px 35px #0008;
 }
-.done{text-decoration:line-through;color:var(--muted)}
-.destination{
-  min-height:180px;border-radius:14px;padding:18px;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  background-size:cover;background-position:center;
-  border:1px solid var(--line);
+.day{padding:20px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+h2{font:29px Georgia,serif;margin:0}
+.smallbutton{background:none;border:0;color:var(--gold2)}
+.daycontent{display:grid;grid-template-columns:65px 1fr 105px;gap:14px;align-items:center}
+.date{text-align:center;border-right:1px solid var(--gold);padding-right:10px}
+.date strong{display:block;font-size:39px;font-weight:400}
+.date span{font-size:13px;color:var(--muted)}
+.events{display:grid;gap:15px}
+.event{font-size:14px;line-height:1.45}
+.event b{color:var(--gold2);font-weight:500}
+.event small{display:block;color:var(--muted)}
+.flight{
+ width:100%;height:115px;object-fit:cover;border-radius:20px;
 }
-.destination strong{font-family:Georgia,serif;font-size:22px;font-weight:400}
-.destination span{font-size:12px;color:#EEE;margin-top:5px}
-.destinations{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.ai-panel{
-  background:linear-gradient(145deg,#17263B,#101827);
-  border:1px solid var(--line);border-radius:18px;padding:24px;
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{
+ min-height:116px;padding:15px 7px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:10px;text-align:center;
+ color:var(--white);font-size:14px;border-radius:25px;
+ background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035));
+ border:1px solid var(--border);backdrop-filter:blur(18px);
+ box-shadow:inset 0 1px 1px #ffffff18,0 8px 20px #0006;
+}
+.tile .symbol{font-size:30px;color:var(--gold2)}
+.tile:active,.goldbutton:active{transform:scale(.97)}
+.dest{
+ display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+ min-height:150px;
+}
+.dest img{width:100%;height:100%;min-height:150px;object-fit:cover}
+.desttext{padding:15px 12px}
+.desttext b{color:var(--gold2);font-size:16px}
+.desttext p{font-size:13px;line-height:1.4;color:var(--muted)}
+.bottom{
+ position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(100%,760px);z-index:10;
+ padding:13px 10px calc(17px + env(safe-area-inset-bottom));
+ display:flex;justify-content:space-around;
+ background:rgba(7,9,13,.91);border:1px solid #ffffff25;
+ border-radius:27px 27px 0 0;backdrop-filter:blur(25px);
 }
 .nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:5;
-  display:flex;justify-content:center;gap:5px;
-  background:rgba(9,15,29,.96);backdrop-filter:blur(16px);
-  border-top:1px solid var(--line);padding:10px 8px;
+ border:0;background:none;color:#b9b5b0;display:flex;
+ flex-direction:column;align-items:center;gap:5px;font-size:11px;
 }
-.nav button{
-  flex:1;max-width:145px;background:transparent;border:0;
-  color:var(--muted);font-size:10px;padding:7px 2px;
+.nav span:first-child{font-size:23px}
+.nav.active{color:var(--gold2)}
+.page{padding:30px 20px;min-height:75vh}
+.page h1{font:40px Georgia,serif;color:var(--gold2)}
+.pageintro{color:var(--muted);line-height:1.6}
+.panel{padding:19px;margin:15px 0}
+.field{
+ width:100%;padding:13px;margin:7px 0;border-radius:13px;
+ background:#111722;color:white;border:1px solid var(--border);
 }
-.nav button span{display:block;font-size:19px;margin-bottom:4px}
-.nav button.active{color:var(--gold2)}
-.empty{padding:22px 5px;color:var(--muted);font-size:13px}
-footer{text-align:center;color:#718096;font-size:10px;margin-top:45px;letter-spacing:2px}
-@media(max-width:700px){
- .app{padding:14px 15px 105px}
- .grid{grid-template-columns:repeat(2,1fr)}
- .hero{min-height:255px;padding:22px}
- .nav button{font-size:9px}
- .destinations{grid-template-columns:1fr}
+.action{
+ background:var(--gold);color:#17120c;border:0;border-radius:25px;
+ padding:12px 19px;font-weight:600;margin:6px 0;
+}
+.item{
+ padding:13px 0;border-bottom:1px solid #ffffff18;
+ display:flex;justify-content:space-between;gap:10px;
+}
+.item button{background:none;border:0;color:var(--gold2)}
+.hidden{display:none!important}
+.footer{color:#777;text-align:center;font-size:11px;padding:25px}
+@media(min-width:650px){
+ .hero{min-height:850px;border-radius:0 0 30px 30px}
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .tile{min-height:130px}
 }
 </style>
 </head>
 <body>
-<div class="app">
-<header>
-  <div>
-    <div class="logo">AVORA</div>
-    <div class="tagline">LIFE, BEAUTIFULLY ORGANIZED.</div>
+<div id="app">
+<main id="home">
+ <section class="hero">
+  <div class="top">
+   <div class="logo">AVORA</div>
+   <div class="topicons">
+    <button class="circle" onclick="openPage('Profile')">◉</button>
+    <button class="circle" onclick="openPage('Notifications')">♧</button>
+   </div>
   </div>
-  <button class="profile" onclick="showPage('profile')" aria-label="Profilo">A</button>
-</header>
+  <div class="greeting">Good morning,<br><span id="username">Jacopo</span>.</div>
+  <div class="tagline">Life, beautifully organized.</div>
+  <div class="location">
+   <div class="pill">⌖ &nbsp; LOS ANGELES, CALIFORNIA</div>
+   <div class="caption">The city of angels is waiting for you, <span id="captionname">Jacopo</span>.</div>
+   <button class="goldbutton" onclick="openPage('Discover')">Discover more &nbsp; ›</button>
+  </div>
+ </section>
 
-<main>
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="eyebrow">YOUR LIFE. YOUR RHYTHM.</div>
-    <h1>Welcome to AVORA.</h1>
-    <p>A more beautiful way to organize your life.</p>
+ <section class="section">
+  <div class="glass day">
+   <div class="sectionhead">
+    <h2>Your day</h2>
+    <button class="smallbutton" onclick="openPage('Organization')">See all ›</button>
+   </div>
+   <div class="daycontent">
+    <div class="date"><span id="weekday">TODAY</span><strong id="daynumber">25</strong><span>●</span></div>
+    <div class="events" id="homeEvents">
+     <div class="event">▣ &nbsp; <b>Your plans</b><small>Add your events in Organization</small></div>
+     <div class="event">✧ &nbsp; <b>Your day, your rhythm</b><small>Make room for what matters</small></div>
+    </div>
+    <img class="flight" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=400&q=85" alt="Airplane above clouds">
+   </div>
   </div>
-  <div class="section-title">
-    <h2>Your overview</h2><span class="muted" id="today"></span>
-  </div>
+ </section>
+
+ <section class="section">
   <div class="grid">
-    <div class="card"><div class="icon">✧</div><h3>Memories</h3><div class="stat" id="memoryCount">0</div><p>Your moments, collected in one place.</p></div>
-    <div class="card"><div class="icon">◇</div><h3>Organization</h3><div class="stat" id="taskCount">0</div><p>Activities still to complete.</p></div>
-    <div class="card"><div class="icon">⌖</div><h3>Experiences</h3><div class="stat">∞</div><p>Places and moments waiting to be discovered.</p></div>
+   <button class="tile" onclick="openPage('Memory')"><span class="symbol">▧</span>Memory</button>
+   <button class="tile" onclick="openPage('Organization')"><span class="symbol">▦</span>Organization</button>
+   <button class="tile" onclick="openPage('Personal Intelligence')"><span class="symbol">✦</span>Personal<br>Intelligence</button>
+   <button class="tile" onclick="openPage('Experiences')"><span class="symbol">✈</span>Experiences</button>
+   <button class="tile" onclick="openPage('Music')"><span class="symbol">♫</span>Music</button>
+   <button class="tile" onclick="openPage('News')"><span class="symbol">▤</span>News</button>
+   <button class="tile" onclick="openPage('Work')"><span class="symbol">▣</span>Work</button>
+   <button class="tile" onclick="openPage('Life Graph')"><span class="symbol">◎</span>Life Graph</button>
   </div>
-  <div class="section-title"><h2>Explore AVORA</h2></div>
-  <div class="grid">
-    <div class="card"><div class="icon">✧</div><h3>Personal Intelligence</h3><p>Your future personal AI environment.</p><button class="action secondary" onclick="showPage('intelligence')">Explore</button></div>
-    <div class="card"><div class="icon">◷</div><h3>Memories</h3><p>Save the moments that matter.</p><button class="action secondary" onclick="showPage('memories')">Open</button></div>
-    <div class="card"><div class="icon">▤</div><h3>Organization</h3><p>Bring clarity to your day.</p><button class="action secondary" onclick="showPage('organization')">Open</button></div>
-  </div>
-</section>
+ </section>
 
-<section id="memories" class="page">
-  <div class="page-heading"><div class="eyebrow">YOUR PERSONAL ARCHIVE</div><h1>Memories</h1><p class="muted">Every moment has a place.</p></div>
-  <div class="card form">
-    <h3>Save a new memory</h3>
-    <input id="memoryTitle" class="input-area" placeholder="Memory title">
-    <textarea id="memoryDescription" class="input-area" placeholder="Write about this moment..."></textarea>
-    <input id="memoryPlace" class="input-area" placeholder="Place (optional)">
-    <button class="action" onclick="addMemory()">Save memory</button>
+ <section class="section">
+  <div class="glass dest">
+   <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=700&q=85" alt="Positano, Italy">
+   <div class="desttext">
+    <b>⌖ Positano, Italy</b>
+    <p>A dream destination for your next trip.</p>
+    <button class="goldbutton" onclick="openPage('Experiences')">Explore ›</button>
+   </div>
   </div>
-  <div class="card"><h3>Your collection</h3><div id="memoryList"></div></div>
-</section>
-
-<section id="organization" class="page">
-  <div class="page-heading"><div class="eyebrow">MAKE SPACE FOR WHAT MATTERS</div><h1>Organization</h1><p class="muted">Your plans, your rhythm.</p></div>
-  <div class="card form">
-    <h3>Create a task</h3>
-    <input id="taskTitle" class="input-area" placeholder="What needs to be done?">
-    <input id="taskDate" type="date" class="input-area">
-    <button class="action" onclick="addTask()">Add task</button>
-  </div>
-  <div class="card"><h3>Your activities</h3><div id="taskList"></div></div>
-</section>
-
-<section id="experiences" class="page">
-  <div class="page-heading"><div class="eyebrow">THE WORLD IS WAITING</div><h1>Experiences</h1><p class="muted">Discover places. Collect experiences.</p></div>
-  <div class="destinations">
-    <div class="destination" style="background-image:linear-gradient(0deg,#07101ddd,transparent),url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900')"><strong>Italy</strong><span>Culture, beauty and discovery</span></div>
-    <div class="destination" style="background-image:linear-gradient(0deg,#07101ddd,transparent),url('https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900')"><strong>Greece</strong><span>Light, sea and unforgettable places</span></div>
-    <div class="destination" style="background-image:linear-gradient(0deg,#07101ddd,transparent),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900')"><strong>New York</strong><span>The energy of a great city</span></div>
-    <div class="destination" style="background-image:linear-gradient(0deg,#07101ddd,transparent),url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900')"><strong>Dubai</strong><span>Modernity and new perspectives</span></div>
-  </div>
-  <p class="muted" style="margin-top:18px">These are illustrative destinations. Booking and live travel services will be integrated in a later phase.</p>
-</section>
-
-<section id="intelligence" class="page">
-  <div class="page-heading"><div class="eyebrow">YOUR PERSONAL LIFE INTELLIGENCE</div><h1>Personal Intelligence</h1></div>
-  <div class="ai-panel">
-    <div class="icon">✧</div>
-    <h2 style="font-family:Georgia,serif;font-weight:400">A new kind of intelligence.</h2>
-    <p class="muted">AVORA's AI will connect your memories, plans, interests and experiences to help you organize your life.</p>
-    <p class="muted">The AI service is not connected yet. This space is prepared for the future secure integration.</p>
-  </div>
-  <div class="section-title"><h2>Built around you</h2></div>
-  <div class="card"><h3>Memory</h3><p>Connect meaningful moments.</p></div>
-  <div class="card" style="margin-top:12px"><h3>Organization</h3><p>Understand your plans and priorities.</p></div>
-  <div class="card" style="margin-top:12px"><h3>Experiences</h3><p>Discover new possibilities.</p></div>
-</section>
-
-<section id="profile" class="page">
-  <div class="page-heading"><div class="eyebrow">YOUR AVORA</div><h1>Profile & Settings</h1></div>
-  <div class="card">
-    <h3>Personal profile</h3>
-    <input id="userName" class="input-area" placeholder="Your first name">
-    <button class="action" onclick="saveProfile()">Save profile</button>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <h3>Your data</h3>
-    <p>Your memories and tasks are currently saved locally in this browser on this device.</p>
-    <button class="action secondary" onclick="exportData()">Export my data</button>
-  </div>
-</section>
+ </section>
+ <div class="footer">AVORA · YOUR LIFE, CONNECTED</div>
 </main>
-<footer>AVORA · LIFE, BEAUTIFULLY ORGANIZED</footer>
+
+<section id="subpage" class="page hidden">
+ <button class="goldbutton" onclick="goHome()">‹ Home</button>
+ <h1 id="pageTitle">Memory</h1>
+ <p class="pageintro" id="pageIntro"></p>
+ <div id="pageContent"></div>
+</section>
+
+<nav class="bottom">
+ <button class="nav active" onclick="goHome()"><span>⌂</span>Home</button>
+ <button class="nav" onclick="openPage('Memory')"><span>▧</span>Memory</button>
+ <button class="nav" onclick="openPage('Discover')"><span>⌖</span>Explore</button>
+ <button class="nav" onclick="openPage('Music')"><span>♫</span>Music</button>
+ <button class="nav" onclick="openPage('More')"><span>•••</span>More</button>
+</nav>
 </div>
 
-<nav class="nav">
-  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
-  <button data-page="memories" onclick="showPage('memories')"><span>✧</span>Memories</button>
-  <button data-page="organization" onclick="showPage('organization')"><span>▤</span>Organize</button>
-  <button data-page="experiences" onclick="showPage('experiences')"><span>⌖</span>Explore</button>
-  <button data-page="intelligence" onclick="showPage('intelligence')"><span>◇</span>AI</button>
-</nav>
-
 <script>
-const getData=(key,fallback)=> {
-  try{return JSON.parse(localStorage.getItem(key)) ?? fallback}
-  catch{return fallback}
+const modules={
+"Memory":"Your memories, photographs, notes and meaningful moments, all in one place.",
+"Organization":"Your calendar, tasks, plans, goals and reminders.",
+"Personal Intelligence":"Your personal intelligence space. Advanced AI services are not connected yet.",
+"Experiences":"Discover destinations, places and experiences around the world.",
+"Music":"Your music space. Streaming providers can be connected in a future version.",
+"News":"Your personal reading space for news and articles.",
+"Work":"Projects, documents, ideas and your working life.",
+"Life Graph":"Connections between your people, places, memories, projects and interests.",
+"Discover":"Explore places, ideas and experiences around the world.",
+"Notifications":"Your notifications and preferences.",
+"Profile":"Your personal AVORA profile and preferences.",
+"More":"Explore all the areas of AVORA.",
+"Messages":"Your conversations space. Online messaging is not connected yet.",
+"Social":"Your friends and followers space.",
+"Connect":"Your connected services and integrations.",
+"Premium":"AVORA plans and premium features."
 };
-let memories=getData("avora_memories",[]);
-let tasks=getData("avora_tasks",[]);
-let profile=getData("avora_profile",{name:""});
-function saveData(){
-  localStorage.setItem("avora_memories",JSON.stringify(memories));
-  localStorage.setItem("avora_tasks",JSON.stringify(tasks));
-  localStorage.setItem("avora_profile",JSON.stringify(profile));
+let memories=JSON.parse(localStorage.getItem("avora_memories")||"[]");
+let tasks=JSON.parse(localStorage.getItem("avora_tasks")||"[]");
+let events=JSON.parse(localStorage.getItem("avora_events")||"[]");
+
+function save(){
+ localStorage.setItem("avora_memories",JSON.stringify(memories));
+ localStorage.setItem("avora_tasks",JSON.stringify(tasks));
+ localStorage.setItem("avora_events",JSON.stringify(events));
 }
-function showPage(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-  if(id==="profile") document.getElementById("userName").value=profile.name;
-  window.scrollTo({top:0,behavior:"smooth"});
+function goHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("subpage").classList.add("hidden");
+ document.querySelectorAll(".nav").forEach((n,i)=>n.classList.toggle("active",i===0));
+}
+function openPage(name){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("subpage").classList.remove("hidden");
+ document.getElementById("pageTitle").textContent=name;
+ document.getElementById("pageIntro").textContent=modules[name]||"Your AVORA space.";
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ renderPage(name);
+ window.scrollTo(0,0);
+}
+function renderPage(name){
+ const area=document.getElementById("pageContent");
+ let html="";
+ if(name==="Memory"){
+  html=`<div class="glass panel"><h2>Save a memory</h2>
+  <input class="field" id="memoryInput" placeholder="Give this memory a title">
+  <textarea class="field" id="memoryNote" placeholder="Write something you want to remember..."></textarea>
+  <button class="action" onclick="addMemory()">Save memory</button></div>
+  <div class="glass panel"><h2>Your memories</h2><div id="memoryList"></div></div>`;
+ }else if(name==="Organization"){
+  html=`<div class="glass panel"><h2>Add a task</h2>
+  <input class="field" id="taskInput" placeholder="What would you like to do?">
+  <button class="action" onclick="addTask()">Add task</button><div id="taskList"></div></div>
+  <div class="glass panel"><h2>Add an event</h2>
+  <input class="field" id="eventInput" placeholder="Event name">
+  <input class="field" id="eventTime" type="datetime-local">
+  <button class="action" onclick="addEvent()">Add event</button><div id="eventList"></div></div>`;
+ }else if(name==="More"){
+  html=`<div class="grid">${["Life Graph","Social","Messages","Connect","Notifications","Profile","Premium","Work","News"].map(x=>`<button class="tile" onclick="openPage('${x}')"><span class="symbol">✦</span>${x}</button>`).join("")}</div>`;
+ }else if(name==="Profile"){
+  html=`<div class="glass panel"><h2>Your profile</h2>
+  <input class="field" id="profileName" placeholder="Your first name" value="${localStorage.getItem("avora_name")||"Jacopo"}">
+  <button class="action" onclick="saveProfile()">Save profile</button></div>`;
+ }else if(name==="Experiences"||name==="Discover"){
+  html=`<div class="glass panel"><img style="width:100%;border-radius:18px" src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=85"><h2>Positano, Italy</h2><p class="pageintro">A beautiful destination on the Amalfi Coast.</p></div>
+  <div class="glass panel"><img style="width:100%;border-radius:18px" src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85"><h2>Cinque Terre, Italy</h2><p class="pageintro">Colorful villages overlooking the sea.</p></div>`;
+ }else{
+  html=`<div class="glass panel"><h2>${name}</h2><p class="pageintro">${modules[name]||""}</p><p class="pageintro">This area is part of the AVORA structure. Its external services and advanced features still need to be implemented and connected.</p></div>`;
+ }
+ area.innerHTML=html;
+ if(name==="Memory")renderMemories();
+ if(name==="Organization"){renderTasks();renderEvents();}
 }
 function addMemory(){
-  const title=document.getElementById("memoryTitle").value.trim();
-  const description=document.getElementById("memoryDescription").value.trim();
-  const place=document.getElementById("memoryPlace").value.trim();
-  if(!title){alert("Enter a title for your memory.");return}
-  memories.unshift({id:Date.now(),title,description,place,date:new Date().toLocaleDateString("it-IT")});
-  saveData();render();
-  document.getElementById("memoryTitle").value="";
-  document.getElementById("memoryDescription").value="";
-  document.getElementById("memoryPlace").value="";
+ const title=document.getElementById("memoryInput").value.trim();
+ const note=document.getElementById("memoryNote").value.trim();
+ if(!title)return alert("Add a title first.");
+ memories.unshift({title,note});
+ save();renderMemories();
+ document.getElementById("memoryInput").value="";
+ document.getElementById("memoryNote").value="";
 }
-function deleteMemory(id){
-  memories=memories.filter(m=>m.id!==id);saveData();render();
+function renderMemories(){
+ const el=document.getElementById("memoryList");if(!el)return;
+ el.innerHTML=memories.length?memories.map((m,i)=>`<div class="item"><div><b>${escapeText(m.title)}</b><br><small>${escapeText(m.note)}</small></div><button onclick="deleteMemory(${i})">Delete</button></div>`).join(""):"<p class='pageintro'>Your saved memories will appear here.</p>";
 }
+function deleteMemory(i){memories.splice(i,1);save();renderMemories();}
 function addTask(){
-  const title=document.getElementById("taskTitle").value.trim();
-  const date=document.getElementById("taskDate").value;
-  if(!title){alert("Enter a task.");return}
-  tasks.unshift({id:Date.now(),title,date,done:false});
-  saveData();render();document.getElementById("taskTitle").value="";
+ const input=document.getElementById("taskInput");if(!input.value.trim())return;
+ tasks.push({text:input.value.trim(),done:false});save();renderTasks();input.value="";
 }
-function toggleTask(id){
-  tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);saveData();render();
+function renderTasks(){
+ const el=document.getElementById("taskList");if(!el)return;
+ el.innerHTML=tasks.length?tasks.map((t,i)=>`<div class="item"><label><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"> ${escapeText(t.text)}</label><button onclick="deleteTask(${i})">×</button></div>`).join(""):"<p class='pageintro'>No tasks yet.</p>";
 }
-function deleteTask(id){
-  tasks=tasks.filter(t=>t.id!==id);saveData();render();
+function toggleTask(i){tasks[i].done=!tasks[i].done;save();renderTasks();}
+function deleteTask(i){tasks.splice(i,1);save();renderTasks();}
+function addEvent(){
+ const title=document.getElementById("eventInput").value.trim();
+ const time=document.getElementById("eventTime").value;
+ if(!title)return;
+ events.push({title,time});save();renderEvents();
+ document.getElementById("eventInput").value="";
 }
-function render(){
-  document.getElementById("memoryCount").textContent=memories.length;
-  document.getElementById("taskCount").textContent=tasks.filter(t=>!t.done).length;
-  document.getElementById("memoryList").innerHTML=memories.length?memories.map(m=>`
-    <div class="item"><div class="item-main"><strong>${escapeHTML(m.title)}</strong><p>${escapeHTML(m.place||"Personal memory")} · ${m.date}</p><p>${escapeHTML(m.description)}</p></div><button class="small-button" onclick="deleteMemory(${m.id})">Delete</button></div>`).join(""):'<div class="empty">Your memories will appear here.</div>';
-  document.getElementById("taskList").innerHTML=tasks.length?tasks.map(t=>`
-    <div class="item"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})"><div class="item-main"><strong class="${t.done?"done":""}">${escapeHTML(t.title)}</strong><p>${t.date||"No date set"}</p></div><button class="small-button" onclick="deleteTask(${t.id})">Delete</button></div>`).join(""):'<div class="empty">No activities yet. Add your first task above.</div>';
+function renderEvents(){
+ const el=document.getElementById("eventList");if(!el)return;
+ el.innerHTML=events.length?events.map((e,i)=>`<div class="item"><span>${escapeText(e.title)}<br><small>${e.time?new Date(e.time).toLocaleString():"Time not set"}</small></span><button onclick="deleteEvent(${i})">×</button></div>`).join(""):"<p class='pageintro'>No events added yet.</p>";
+ const home=document.getElementById("homeEvents");
+ if(home)home.innerHTML=events.slice(0,2).map(e=>`<div class="event">✧ &nbsp; <b>${escapeText(e.title)}</b><small>${e.time?new Date(e.time).toLocaleString():"Time not set"}</small></div>`).join("")||'<div class="event">✧ &nbsp; <b>Your plans</b><small>Add your events in Organization</small></div>';
 }
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+function deleteEvent(i){events.splice(i,1);save();renderEvents();}
 function saveProfile(){
-  profile.name=document.getElementById("userName").value.trim();
-  saveData();alert("Profile saved.");
+ const name=document.getElementById("profileName").value.trim()||"Jacopo";
+ localStorage.setItem("avora_name",name);
+ document.getElementById("username").textContent=name;
+ document.getElementById("captionname").textContent=name;
+ alert("Profile saved.");
 }
-function exportData(){
-  const data={profile,memories,tasks};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");a.href=url;a.download="avora-data.json";a.click();
-  URL.revokeObjectURL(url);
+function escapeText(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-document.getElementById("today").textContent=new Date().toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
-render();
+const today=new Date();
+document.getElementById("daynumber").textContent=today.getDate();
+document.getElementById("weekday").textContent=today.toLocaleDateString("en-US",{weekday:"short"}).toUpperCase();
+const savedName=localStorage.getItem("avora_name");
+if(savedName){document.getElementById("username").textContent=savedName;document.getElementById("captionname").textContent=savedName;}
+renderEvents();
 </script>
 </body>
 </html>
